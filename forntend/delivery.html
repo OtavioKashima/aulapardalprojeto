@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delivery - La Brasserie</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="home.html" class="brand-logo">La Brasserie</a>
+            <button id="menu-toggle" class="menu-toggle" aria-label="Abrir menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <nav class="nav-links">
+                <a href="home.html">Home</a>
+                <div class="nav-dropdown">
+                    <a href="restaurante.html" class="dropdown-trigger">
+                        Restaurante <i class="fa-solid fa-chevron-down"></i>
+                    </a>
+                    <div class="dropdown-menu">
+                        <a href="restaurante.html#locais"><i class="fa-solid fa-location-dot"></i> Locais / Filiais</a>
+                        <a href="restaurante.html#cardapio"><i class="fa-solid fa-utensils"></i> Cardápio</a>
+                        <a href="restaurante.html#reservas"><i class="fa-regular fa-calendar-check"></i> Reservar Mesa</a>
+                    </div>
+                </div>
+                <a href="delivery.html" class="active">Delivery</a>
+                <div class="nav-user">
+                    <span id="user-name">Olá</span>
+                    <button id="btn-logout" class="btn-outline">Sair</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container page-top">
+        <div class="section-header">
+            <span class="section-tag">Peça Online</span>
+            <h1>Delivery La Brasserie</h1>
+        </div>
+
+        <div class="delivery-layout">
+            <!-- Lista de Pratos -->
+            <section>
+                <h2 class="sub-title">Monte seu Pedido</h2>
+                <div id="delivery-menu" class="menu-grid">
+                    <!-- Preenchido via JS -->
+                </div>
+
+                <div class="card" style="margin-top: 2rem;">
+                    <h3>Seus Últimos Pedidos</h3>
+                    <div id="lista-pedidos" class="history-list">
+                        <p class="muted">Carregando pedidos...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Carrinho + Checkout -->
+            <aside class="checkout-panel">
+                <div class="card">
+                    <h3><i class="fa-solid fa-bag-shopping text-primary"></i> Seu Carrinho (<span id="cart-count">0</span>)</h3>
+                    <div id="cart-items" class="cart-items">
+                        <p class="muted">Seu carrinho está vazio.</p>
+                    </div>
+                    <div class="cart-summary">
+                        <div><span>Subtotal:</span><span id="cart-subtotal">R$ 0,00</span></div>
+                        <div><span>Taxa de entrega:</span><span id="cart-fee">R$ 10,00</span></div>
+                        <div class="cart-total"><span>Total:</span><span id="cart-total">R$ 0,00</span></div>
+                    </div>
+                </div>
+
+                <form id="delivery-form" class="card form-card">
+                    <h3>Entrega e Pagamento</h3>
+                    <div class="form-group">
+                        <label for="del-endereco">Rua / Avenida</label>
+                        <input type="text" id="del-endereco" placeholder="Ex: Av. Paulista" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="del-numero">Número</label>
+                            <input type="text" id="del-numero" placeholder="123" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="del-bairro">Bairro</label>
+                            <input type="text" id="del-bairro" placeholder="Centro" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="del-complemento">Complemento</label>
+                        <input type="text" id="del-complemento" placeholder="Apto, bloco, referência...">
+                    </div>
+                    <div class="form-group">
+                        <label for="del-pagamento">Forma de Pagamento</label>
+                        <select id="del-pagamento" required>
+                            <option value="PIX">PIX (Chave enviada na confirmação)</option>
+                            <option value="Cartão de Crédito na Entrega">Cartão de Crédito (Maquininha na entrega)</option>
+                            <option value="Cartão de Débito na Entrega">Cartão de Débito (Maquininha na entrega)</option>
+                            <option value="Dinheiro">Dinheiro</option>
+                        </select>
+                    </div>
+                    <div class="form-group hidden" id="campo-troco">
+                        <label for="del-troco">Troco para quanto? (R$)</label>
+                        <input type="number" id="del-troco" step="0.01" placeholder="Ex: 100.00">
+                    </div>
+                    <button type="submit" class="btn-primary full-width">Finalizar Pedido</button>
+                </form>
+            </aside>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 La Brasserie — Todos os direitos reservados.</p>
+    </footer>
+
+    <div id="toast" class="toast"><i id="toast-icon" class="fa-solid fa-circle-check"></i><span id="toast-message"></span></div>
+    <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurante - La Brasserie</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="home.html" class="brand-logo">La Brasserie</a>
+            <button id="menu-toggle" class="menu-toggle" aria-label="Abrir menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <nav class="nav-links">
+                <a href="home.html">Home</a>
+                <div class="nav-dropdown">
+                    <a href="restaurante.html" class="dropdown-trigger active">
+                        Restaurante <i class="fa-solid fa-chevron-down"></i>
+                    </a>
+                    <div class="dropdown-menu">
+                        <a href="restaurante.html#locais"><i class="fa-solid fa-location-dot"></i> Locais / Filiais</a>
+                        <a href="restaurante.html#cardapio"><i class="fa-solid fa-utensils"></i> Cardápio</a>
+                        <a href="restaurante.html#reservas"><i class="fa-regular fa-calendar-check"></i> Reservar Mesa</a>
+                    </div>
+                </div>
+                <a href="delivery.html">Delivery</a>
+                <div class="nav-user">
+                    <span id="user-name">Olá</span>
+                    <button id="btn-logout" class="btn-outline">Sair</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container page-top">
+        <div class="section-header">
+            <span class="section-tag">Experiência Presencial</span>
+            <h1>Nosso Restaurante</h1>
+        </div>
+
+        <!-- Seletor de Abas -->
+        <div class="tabs-bar">
+            <button class="tab-btn active" data-tab="locais"><i class="fa-solid fa-location-dot"></i> Locais e Filiais</button>
+            <button class="tab-btn" data-tab="cardapio"><i class="fa-solid fa-utensils"></i> Cardápio</button>
+            <button class="tab-btn" data-tab="reservas"><i class="fa-regular fa-calendar-check"></i> Reservas de Mesas</button>
+        </div>
+
+        <!-- ABA 1: LOCAIS -->
+        <section id="locais" class="tab-content active">
+            <div class="cards-grid">
+                <article class="card">
+                    <h3><i class="fa-solid fa-map-pin text-primary"></i> Unidade Jardins (Matriz)</h3>
+                    <p>Rua Oscar Freire, 1420 — Jardins, São Paulo - SP</p>
+                    <p><strong>Horário:</strong> Ter a Dom, das 12h às 23h30</p>
+                    <p><strong>Telefone:</strong> (11) 3045-8810</p>
+                </article>
+                <article class="card">
+                    <h3><i class="fa-solid fa-map-pin text-primary"></i> Unidade Vila Madalena</h3>
+                    <p>Rua Aspicuelta, 512 — Vila Madalena, São Paulo - SP</p>
+                    <p><strong>Horário:</strong> Qua a Dom, das 18h às 00h</p>
+                    <p><strong>Telefone:</strong> (11) 3812-4420</p>
+                </article>
+                <article class="card">
+                    <h3><i class="fa-solid fa-map-pin text-primary"></i> Unidade Interior (Bauru)</h3>
+                    <p>Av. Getúlio Vargas, 18-40 — Vila Guedes, Bauru - SP</p>
+                    <p><strong>Horário:</strong> Ter a Dom, das 11h30 às 23h</p>
+                    <p><strong>Telefone:</strong> (14) 3224-9090</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- ABA 2: CARDÁPIO -->
+        <section id="cardapio" class="tab-content">
+            <div id="menu-catalog" class="menu-grid">
+                <!-- Preenchido via JS (app.js) -->
+            </div>
+        </section>
+
+        <!-- ABA 3: RESERVAS -->
+        <section id="reservas" class="tab-content">
+            <div class="split-grid">
+                <form id="reserva-form" class="card form-card">
+                    <h3>Reserve sua Mesa</h3>
+                    <div class="form-group">
+                        <label for="res-filial">Escolha a Unidade</label>
+                        <select id="res-filial" required>
+                            <option value="Unidade Jardins">Unidade Jardins (Matriz)</option>
+                            <option value="Unidade Vila Madalena">Unidade Vila Madalena</option>
+                            <option value="Unidade Interior (Bauru)">Unidade Interior (Bauru)</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="res-data">Data</label>
+                            <input type="date" id="res-data" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="res-horario">Horário</label>
+                            <input type="time" id="res-horario" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="res-pessoas">Quantidade de Pessoas</label>
+                        <input type="number" id="res-pessoas" min="1" max="20" value="2" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="res-obs">Observações (opcional)</label>
+                        <textarea id="res-obs" rows="3" placeholder="Ex: Mesa próxima à janela, aniversário..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary full-width">Confirmar Reserva</button>
+                </form>
+
+                <div class="card">
+                    <h3>Minhas Reservas</h3>
+                    <div id="lista-reservas" class="history-list">
+                        <p class="muted">Carregando suas reservas...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 La Brasserie — Todos os direitos reservados.</p>
+    </footer>
+
+    <div id="toast" class="toast"><i id="toast-icon" class="fa-solid fa-circle-check"></i><span id="toast-message"></span></div>
+    <script src="js/app.js"></script>
+</body>
+</html>

@@ -3,15 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - Restaurante</title>
+    <title>Cadastro - Restaurante</title>
     <link rel="stylesheet" href="style.css">
     
-    <!-- Fontes Elegantes -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-    
-    <!-- Ícones -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
@@ -19,11 +16,19 @@
 
     <main class="login-container">
         <div class="login-header">
-            <h1>La Massiota</h1>
-            <p>Bem-vindo de volta! Faça login para continuar.</p>
+            <h1>La Brasserie</h1>
+            <p>Crie sua conta e aproveite o melhor da nossa cozinha.</p>
         </div>
 
-        <form id="login-form">
+        <form id="register-form">
+            <div class="input-group">
+                <label for="name">Nome Completo</label>
+                <div class="input-wrapper">
+                    <i class="fa-regular fa-user"></i>
+                    <input type="text" id="name" placeholder="Seu nome" required>
+                </div>
+            </div>
+
             <div class="input-group">
                 <label for="email">E-mail</label>
                 <div class="input-wrapper">
@@ -43,27 +48,30 @@
                 </div>
             </div>
 
-            <div class="form-options">
-                <label class="remember-me">
-                    <input type="checkbox"> Lembrar de mim
-                </label>
-                <a href="#" class="forgot-password">Esqueceu a senha?</a>
+            <div class="input-group">
+                <label for="confirm-password">Confirmar Senha</label>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="confirm-password" placeholder="••••••••" required>
+                    <button type="button" class="toggle-password" aria-label="Mostrar senha">
+                        <i class="fa-regular fa-eye"></i>
+                    </button>
+                </div>
             </div>
 
             <button type="submit" class="btn-login">
-                <span class="btn-text">Entrar</span>
+                <span class="btn-text">Cadastrar</span>
             </button>
         </form>
         
-        <p class="signup-link">Novo por aqui? <a href="#">Crie sua conta</a></p>
-    </main>
+        <p class="signup-link">Já possui conta? <a href="index.html">Entre agora</a></p>
 
-    <!-- Notificação (Toast) sem banco de dados -->
+    <!-- Notificação (Toast) -->
     <div id="toast" class="toast">
-        <i class="fa-solid fa-circle-check"></i>
-        <span>Acesso liberado com sucesso!</span>
+        <i id="toast-icon" class="fa-solid fa-circle-check"></i>
+        <span id="toast-message">Conta criada com sucesso!</span>
     </div>
 
-    <script src="script.js"></script>
+    <script src="js/auth.js"></script>
 </body>
 </html>

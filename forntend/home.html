@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Início - La Brasserie</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="home.html" class="brand-logo">La Brasserie</a>
+            <button id="menu-toggle" class="menu-toggle" aria-label="Abrir menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <nav class="nav-links">
+                <a href="home.html" class="active">Home</a>
+                <div class="nav-dropdown">
+                    <a href="restaurante.html" class="dropdown-trigger">
+                        Restaurante <i class="fa-solid fa-chevron-down"></i>
+                    </a>
+                    <div class="dropdown-menu">
+                        <a href="restaurante.html#locais"><i class="fa-solid fa-location-dot"></i> Locais / Filiais</a>
+                        <a href="restaurante.html#cardapio"><i class="fa-solid fa-utensils"></i> Cardápio</a>
+                        <a href="restaurante.html#reservas"><i class="fa-regular fa-calendar-check"></i> Reservar Mesa</a>
+                    </div>
+                </div>
+                <a href="delivery.html">Delivery</a>
+                <div class="nav-user">
+                    <span id="user-name">Olá</span>
+                    <button id="btn-logout" class="btn-outline">Sair</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Alta Gastronomia com Alma Acolhedora</h1>
+            <p>Ingredientes frescos, técnicas clássicas e sabores pensados para transformar cada refeição em memória.</p>
+            <div class="hero-actions">
+                <a href="restaurante.html#reservas" class="btn-primary">Reservar Mesa</a>
+                <a href="delivery.html" class="btn-secondary">Pedir no Delivery</a>
+            </div>
+        </div>
+    </section>
+
+    <main class="container">
+        <!-- Quem Somos -->
+        <section id="quem-somos" class="section about-section">
+            <div class="about-grid">
+                <div class="about-text">
+                    <span class="section-tag">Nossa História</span>
+                    <h2>Quem Somos</h2>
+                    <p>Fundado em 2012, o <strong>La Brasserie</strong> nasceu da paixão por unir a elegância dos bistrôs franceses ao calor da hospitalidade brasileira. Nossa cozinha trabalha diariamente com produtores locais e cortes selecionados.</p>
+                    <p>Seja para um jantar romântico, um almoço de negócios ou um pedido especial no conforto de casa, entregamos excelência do primeiro aroma à sobremesa.</p>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80" alt="Interior do La Brasserie">
+                </div>
+            </div>
+        </section>
+
+        <!-- Carro-Chefe -->
+        <section class="section flagship-section">
+            <div class="flagship-card">
+                <div class="flagship-img">
+                    <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80" alt="Boeuf Bourguignon">
+                    <span class="badge-gold"><i class="fa-solid fa-crown"></i> Carro-Chefe da Casa</span>
+                </div>
+                <div class="flagship-info">
+                    <span class="section-tag">Prato Principal</span>
+                    <h2>Boeuf Bourguignon ao Vinho Tinto</h2>
+                    <p>Nosso clássico mais pedido: cubos de acém nobre cozidos lentamente por 8 horas em vinho tinto seco, acompanhados de purê de batatas trufado, cogumelos Paris salteados e mini cebolas caramelizadas.</p>
+                    <div class="price-row">
+                        <span class="price">R$ 89,90</span>
+                        <a href="delivery.html" class="btn-primary">Pedir Agora</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Principais Promoções -->
+        <section class="section">
+            <div class="section-header">
+                <span class="section-tag">Ofertas Especiais</span>
+                <h2>Principais Promoções</h2>
+            </div>
+            <div class="cards-grid">
+                <article class="card promo-card">
+                    <span class="promo-badge">25% OFF</span>
+                    <h3>Menu Executivo de Almoço</h3>
+                    <p>Entrada + Prato Principal + Sobremesa do dia. Válido de terça a sexta, das 12h às 15h.</p>
+                    <div class="card-footer">
+                        <span class="old-price">R$ 79,90</span>
+                        <span class="price">R$ 59,90</span>
+                    </div>
+                </article>
+                <article class="card promo-card">
+                    <span class="promo-badge">Combo</span>
+                    <h3>Noite do Vinho para Dois</h3>
+                    <p>2 pratos principais à escolha + 1 garrafa de Malbec da casa para celebrar a dois.</p>
+                    <div class="card-footer">
+                        <span class="old-price">R$ 240,00</span>
+                        <span class="price">R$ 189,00</span>
+                    </div>
+                </article>
+                <article class="card promo-card">
+                    <span class="promo-badge">Delivery</span>
+                    <h3>Frete Grátis às Quartas</h3>
+                    <p>Em pedidos acima de R$ 100,00 pelo nosso sistema de delivery oficial.</p>
+                    <div class="card-footer">
+                        <a href="delivery.html" class="link-action">Aproveitar no Delivery →</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Favoritos do Mês -->
+        <section class="section">
+            <div class="section-header">
+                <span class="section-tag">Mais Pedidos</span>
+                <h2>Pratos Favoritos do Mês</h2>
+            </div>
+            <div class="cards-grid">
+                <article class="dish-card">
+                    <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=600&q=80" alt="Risoto de Camarão">
+                    <div class="dish-body">
+                        <h3>Risoto de Camarão & Limão Siciliano</h3>
+                        <p>Arroz arbóreo cremoso, camarões rosa grelhados e toque cítrico.</p>
+                        <div class="price-row">
+                            <span class="price">R$ 78,00</span>
+                            <a href="restaurante.html#cardapio" class="link-action">Ver no cardápio</a>
+                        </div>
+                    </div>
+                </article>
+                <article class="dish-card">
+                    <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=600&q=80" alt="Salmão Grelhado">
+                    <div class="dish-body">
+                        <h3>Salmão em Crosta de Ervas</h3>
+                        <p>Posta alta servida com legumes tostados na manteiga de garrafa.</p>
+                        <div class="price-row">
+                            <span class="price">R$ 82,50</span>
+                            <a href="restaurante.html#cardapio" class="link-action">Ver no cardápio</a>
+                        </div>
+                    </div>
+                </article>
+                <article class="dish-card">
+                    <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=600&q=80" alt="Petit Gâteau">
+                    <div class="dish-body">
+                        <h3>Petit Gâteau Belga</h3>
+                        <p>Bolo quente de chocolate 70% acompanhado de sorvete artesanal de baunilha.</p>
+                        <div class="price-row">
+                            <span class="price">R$ 32,00</span>
+                            <a href="restaurante.html#cardapio" class="link-action">Ver no cardápio</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 La Brasserie — Todos os direitos reservados.</p>
+    </footer>
+
+    <div id="toast" class="toast"><i id="toast-icon" class="fa-solid fa-circle-check"></i><span id="toast-message"></span></div>
+    <script src="js/app.js"></script>
+</body>
+</html>
